@@ -17,6 +17,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Recheck Fence support before changing the hosted Ubuntu x64 runner.
+      - name: fence
+        if: runner.environment == 'github-hosted' && runner.os == 'Linux' && runner.arch == 'X64'
+        uses: openai/fence@5535fc9f7c81384d308ffe32b83501f1d3d29b5c # pin@v0.17.0
+        with:
+          mode: audit
+
       - name: checkout
         uses: actions/checkout@v7.0.0
 
