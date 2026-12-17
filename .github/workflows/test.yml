@@ -20,7 +20,7 @@ jobs:
       # Recheck Fence support before changing the hosted Ubuntu x64 runner.
       - name: fence
         if: runner.environment == 'github-hosted' && runner.os == 'Linux' && runner.arch == 'X64'
-        uses: openai/fence@64ad96a236390c25e7d2c37b512a7a0bbeb4a3a0 # pin@v0.16.0
+        uses: openai/fence@5535fc9f7c81384d308ffe32b83501f1d3d29b5c # pin@v0.17.0
         with:
           mode: audit
 
